@@ -99,3 +99,32 @@ if (Object.keys(tira).length) {
       })),
   );
 }
+
+// LA ESCALERA CONTRA LA LLAMADA DE SIEMPRE, EN LAS FICHAS (desde el 28-sep-2026).
+// A cada visitante le toca una de las dos. «Llegan» es cuántos vieron la
+// primera opción de la escalera o el botón de la llamada; la escalera suma
+// además su primer toque y cuántos vieron el botón final (subieron un peldaño).
+// Lo que decide es la última columna: clics a la tienda por cada cien que llegan.
+const esc = { llegan: 0, toques: 0, final: 0, clics: 0 };
+const cta = { llegan: 0, clics: 0 };
+for (const paginas of Object.values(total)) {
+  const ficha = paginas.ficha ?? {};
+  for (const [ct, n] of Object.entries(ficha.visto ?? {})) {
+    if (/^web-esc-(r1|e-poco|d-si)$/.test(ct)) esc.llegan += n;
+    if (/^web-esc-(plato|diario)$/.test(ct)) esc.final += n;
+    if (/^web-(contextual|ti|escaner)$/.test(ct)) cta.llegan += n;
+  }
+  for (const [ct, n] of Object.entries(ficha.clic ?? {})) {
+    if (/^web-esc-(r\d|e-|d-)/.test(ct)) esc.toques += n;
+    if (/^web-esc-(plato|diario)$/.test(ct)) esc.clics += n;
+    if (/^web-(contextual|ti|escaner)$/.test(ct)) cta.clics += n;
+  }
+}
+if (esc.llegan || cta.llegan) {
+  const pct = (n, base) => (base ? ((100 * n) / base).toFixed(1) : '—');
+  console.log('\nLa escalera contra la llamada, fichas de todos los idiomas:');
+  console.table([
+    { brazo: 'escalera', llegan: esc.llegan, 'tocan el 1.º': esc.toques, 'ven el botón': esc.final, clics: esc.clics, 'clics por 100': pct(esc.clics, esc.llegan) },
+    { brazo: 'llamada', llegan: cta.llegan, 'tocan el 1.º': '—', 'ven el botón': cta.llegan, clics: cta.clics, 'clics por 100': pct(cta.clics, cta.llegan) },
+  ]);
+}

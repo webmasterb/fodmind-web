@@ -1,0 +1,113 @@
+---
+/**
+ * LA ESCALERA DE LA FICHA: pregunta de un toque, respuesta al momento y la
+ * duda que queda, con su botón a la tienda. Qué dice cada rama y por qué, en
+ * lib/escalera.ts.
+ *
+ * Cada opción es un <button> con su `data-ct`: Base.astro cuenta cuántos la
+ * ven y cuántos la tocan igual que un enlace. La respuesta y el botón final
+ * están ocultos hasta el primer toque, así que el «visto» del botón final es
+ * cuántos subieron el primer peldaño y lo leyeron.
+ *
+ * Sin JS no hay escalera: el reparto (Alimento.astro) enseña entonces la
+ * llamada de siempre.
+ */
+import { escalera } from '../lib/escalera';
+import type { Locale } from '../lib/rutas';
+import type { Alimento } from '../lib/tipos';
+
+interface Props {
+  locale: Locale;
+  food: Alimento;
+}
+
+const { locale, food } = Astro.props;
+const e = escalera(food, locale);
+---
+
+<aside class="escalera" data-escalera>
+  <p class="escalera-pregunta">{e.pregunta}</p>
+  <div class="escalera-opciones" role="group" aria-label={e.pregunta}>
+    {e.opciones.map((o) => (
+      <button type="button" class="escalera-opcion" aria-pressed="false" data-ct={o.ct} data-r={o.respuesta}>
+        {o.etiqueta}
+      </button>
+    ))}
+  </div>
+  <div class="escalera-sigue" hidden>
+    <p class="escalera-respuesta" aria-live="polite"></p>
+    {e.nota && <p class="escalera-nota">{e.nota}</p>}
+    <p class="escalera-puente">{e.puente}</p>
+    <a class="boton boton-primario" href="#descargar" data-descarga data-ct={e.ct}>{e.boton}</a>
+  </div>
+</aside>
+
+<script>
+  for (const caja of document.querySelectorAll<HTMLElement>('[data-escalera]')) {
+    const sigue = caja.querySelector<HTMLElement>('.escalera-sigue');
+    const respuesta = caja.querySelector<HTMLElement>('.escalera-respuesta');
+    caja.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest<HTMLButtonElement>('.escalera-opcion');
+      if (!b || !sigue || !respuesta) return;
+      for (const o of caja.querySelectorAll('.escalera-opcion')) o.setAttribute('aria-pressed', String(o === b));
+      respuesta.textContent = b.dataset.r ?? '';
+      sigue.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .escalera {
+    background: var(--card);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    padding: 18px;
+    margin: 22px 0 28px;
+  }
+  .escalera-pregunta {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  .escalera-opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .escalera-opcion {
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--brand);
+    background: #fff;
+    color: var(--brand);
+    cursor: pointer;
+  }
+  .escalera-opcion[aria-pressed='true'] {
+    background: var(--brand);
+    color: #fff;
+  }
+  .escalera-sigue {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borde);
+  }
+  .escalera-respuesta {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .escalera-nota {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .escalera-puente {
+    font-size: 15.5px;
+    margin: 0 0 14px;
+  }
+</style>

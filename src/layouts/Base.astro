@@ -261,7 +261,7 @@ const nav = [
         var nombre = function (a) { return 'web-' + (a.getAttribute('data-ct') || 'boton'); };
         manda('vista');
         document.addEventListener('click', function (e) {
-          var a = e.target && e.target.closest && e.target.closest('a[data-ct]');
+          var a = e.target && e.target.closest && e.target.closest('a[data-ct], button[data-ct]');
           if (a) manda('clic', nombre(a));
         }, true);
         if (!('IntersectionObserver' in window)) return;
@@ -277,7 +277,7 @@ const nav = [
           }
         }, { threshold: 0.5 });
         var arranca = function () {
-          var l = document.querySelectorAll('a[data-ct]');
+          var l = document.querySelectorAll('a[data-ct], button[data-ct]');
           for (var j = 0; j < l.length; j += 1) io.observe(l[j]);
         };
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca);

@@ -1081,3 +1081,14 @@ details p {
     opacity: 0.85;
   }
 }
+
+/* ---------- reparto de la ficha: escalera o llamada (Alimento.astro) ---------- */
+
+[data-reparto='escalera'],
+html[data-fic='e'] [data-reparto='llamada'] {
+  display: none;
+}
+
+html[data-fic='e'] [data-reparto='escalera'] {
+  display: block;
+}
