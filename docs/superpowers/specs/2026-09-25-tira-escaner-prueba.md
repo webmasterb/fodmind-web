@@ -97,3 +97,28 @@ cabeza mezcla capas viejas en las capturas y no se puede verificar. Con
 `prefers-reduced-motion` cada tira se queda quieta en su momento de veredicto con un solo
 producto. Los títulos tienen dos líneas como mucho y lo que rota una por dato, con puntos
 suspensivos, porque rota en posición absoluta y la altura de la tira no puede bailar.
+
+## Lectura adelantada del 28-sep-2026 (la del 2-oct sigue pendiente)
+
+La tarea programada saltó el 28-sep, no el 2-oct: son tres días (26 al 28-sep, el último
+incompleto) de los siete previstos. `node scripts/eventos.mjs 2026-09-26 2026-09-28`:
+
+| Tira | Vistos | Clics | Clics por 100 vistos |
+| --- | --- | --- | --- |
+| a | 26 | 0 | 0,00 |
+| b | 12 | 0 | 0,00 |
+| c | 13 | 0 | 0,00 |
+| d | 34 | 0 | 0,00 |
+| e | 9 | 0 | 0,00 |
+
+- Ninguna lidera: cero clics en las cinco con 94 vistos. En el mismo tramo hubo 109 vistas
+  de página y 13 clics en otros botones (8 en `web-cabecera`), así que la medición de clics
+  funciona y el despliegue tiene las cinco letras (`data-v="a"` sale en `/es/`).
+- El reparto de vistos (d 34, e 9) es ruido de muestra pequeña: el visto cuenta por página
+  y un solo visitante que abre varias fichas suma varias veces a su letra.
+- Descargas por campaña: el informe «App Downloads Standard» de Analytics por API no trae
+  columna de campaña; las de `web-tira-*` solo se ven en la web de ASC (umbral 5).
+- Recomendación: no elegir. Leer el 2-oct con la semana entera como estaba previsto y, si
+  sigue sin una letra con al menos 5 clics y el doble que la siguiente, dos semanas más.
+  Que la tira entera lleve cero clics con casi cien vistos ya es un dato: si se mantiene,
+  la pregunta no es qué animación sino si la tira quita clics a la cabecera.
