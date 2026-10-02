@@ -122,3 +122,31 @@ incompleto) de los siete previstos. `node scripts/eventos.mjs 2026-09-26 2026-09
   sigue sin una letra con al menos 5 clics y el doble que la siguiente, dos semanas más.
   Que la tira entera lleve cero clics con casi cien vistos ya es un dato: si se mantiene,
   la pregunta no es qué animación sino si la tira quita clics a la cabecera.
+
+## Lectura del 2-oct-2026
+
+`node scripts/eventos.mjs 2026-09-26 2026-10-02`, siete días con datos:
+
+| Tira | Vistos | Clics | Clics por 100 vistos |
+| --- | --- | --- | --- |
+| a | 71 | 1 | 1,41 |
+| b | 54 | 2 | 3,70 |
+| c | 47 | 2 | 4,26 |
+| d | 149 | 1 | 0,67 |
+| e | 26 | 0 | 0,00 |
+
+- Lidera la C por tasa, pecho con pecho con la B, pero con 2 clics cada una. Ninguna llega
+  a los 5 clics que se pidieron para dar por buena una diferencia: la distancia entre C y
+  la última es un clic o dos, ruido puro.
+- La tira entera: 6 clics en 347 vistos (1,7 por cien). En la misma semana hubo 373 vistas
+  de página y 21 clics en `web-cabecera`, 3 en `web-hero` y 1 en banda, escáner-tope y
+  lector cada uno: la tira es el segundo botón, a mucha distancia de la cabecera.
+- Los vistos siguen descompensados (d 149, e 26) porque el visto cuenta por página y un
+  visitante que abre muchas fichas carga su letra; con tan pocos visitantes eso pesa.
+- Descargas por campaña `web-tira-*`: igual que el 28-sep, el informe de Analytics por API
+  no trae columna de campaña y en la web de ASC el umbral es 5; con 6 clics en total no
+  puede salir ninguna.
+- Recomendación: no elegir. Dejar correr dos semanas más (lectura hacia el 16-oct) y
+  volver a pedir una letra con al menos 5 clics y el doble que la siguiente. Si para
+  entonces la tira sigue por debajo de 2 clics por cien vistos, la pregunta deja de ser qué
+  animación y pasa a ser si la tira merece seguir.
