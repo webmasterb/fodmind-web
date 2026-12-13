@@ -104,23 +104,40 @@ ok(
   LANGS.every((lang) => indice.includes(`/sitemap-${lang}.xml`)),
   'sitemap: los 6 sitemaps por idioma en el índice'
 );
+// AL BUSCADOR SOLO SE LE OFRECEN LAS FICHAS CON FUENTE (conFuente, en
+// src/lib/datos.ts). Aquí se comprueba sobre el dist que el sitemap y el
+// noindex dicen lo mismo: una ficha sin fuente dentro del sitemap, o una con
+// fuente marcada noindex, es pedirle a Google dos cosas contrarias.
+const todos = JSON.parse(readFileSync(join(RAIZ, 'src', 'data', 'foods.json'), 'utf8'));
+const conFuente = (f) => f.procedencia.racion.fuentes.length + f.procedencia.lista.fuentes.length > 0;
+const citados = todos.filter(conFuente);
+const ajo = todos.find((f) => f.id === 'garlic');
+ok(conFuente(ajo) && !conFuente(banana), 'el ajo cita fuente y el plátano verde no: son los dos testigos');
+const NOINDEX = '<meta name="robots" content="noindex"';
 let urlsTotales = 0;
 for (const lang of LANGS) {
   const parcial = leer(`sitemap-${lang}.xml`);
   const urls = (parcial.match(/<loc>/g) ?? []).length;
   urlsTotales += urls;
-  ok(urls >= 1800, `sitemap-${lang}: ${urls} URLs`);
+  const loc = (f) => `<loc>https://fodmind.com${base(lang)}/${SEG.alimentos[lang]}/${f.slug[lang]}/</loc>`;
+  const html = (f) => leer([...dir(lang), SEG.alimentos[lang], f.slug[lang], 'index.html'].join('/'));
+  ok(parcial.includes(loc(ajo)), `sitemap-${lang}: la ficha de un alimento con fuente, en su idioma`);
+  ok(!parcial.includes(loc(banana)), `sitemap-${lang}: una ficha sin fuente no entra`);
+  const enSitemap = todos.filter((f) => parcial.includes(loc(f)));
   ok(
-    parcial.includes(`<loc>https://fodmind.com${base(lang)}/${SEG.alimentos[lang]}/${banana.slug[lang]}/</loc>`),
-    `sitemap-${lang}: la ficha de un alimento, en su idioma`
+    enSitemap.length === citados.length && enSitemap.every(conFuente),
+    `sitemap-${lang}: ${enSitemap.length} fichas, las ${citados.length} con fuente y ninguna más`
   );
+  const malMarcadas = todos.filter((f) => html(f).includes(NOINDEX) === conFuente(f));
+  ok(malMarcadas.length === 0, `fichas ${lang}: noindex en las ${todos.length - citados.length} sin fuente y solo en ellas`);
+  ok(urls >= citados.length + 40 && urls <= citados.length + 200, `sitemap-${lang}: ${urls} URLs`);
   ok(parcial.includes('x-default'), `sitemap-${lang}: x-default`);
   ok(
     parcial.includes(`<loc>https://fodmind.com${base(lang)}/</loc>`),
     `sitemap-${lang}: su landing`
   );
 }
-ok(urlsTotales >= 11000, `sitemap: ${urlsTotales} URLs entre los seis`);
+ok(urlsTotales >= 1600 && urlsTotales <= 2600, `sitemap: ${urlsTotales} URLs entre los seis`);
 
 // LAS LISTAS POR NIVEL, que son las que contestan a la búsqueda genérica.
 const NIVEL_SLUG = leerConstante('niveles.ts', 'NIVEL_SLUG');
@@ -186,6 +203,7 @@ let restos = 0;
 let sinDescarga = 0;
 let sinMedicion = 0;
 let examinadas = 0;
+let tiraRepetida = 0;
 let sinBanner = 0;
 let anclaSuelta = 0;
 let conNoreferrer = 0;
@@ -239,9 +257,9 @@ const escanear = (dir) => {
       // nueva para tener 1.843 fichas sin salida a la tienda.
       if (!contenido.includes(APPLE_CAMPANA('')) || !contenido.includes(`${PLAY}&referrer=utm_source%3D`)) sinDescarga++;
       if (APPLE_PELADO.test(contenido) || PLAY_PELADO.test(contenido)) sinCampana++;
-      // La barra fija de abajo y el botón de la cabecera: los dos con su
+      // La tira fija de abajo (hasta el 25-sep-2026, la barra) y el botón de la cabecera: los dos con su
       // nombre de campaña, que es lo que el script pega al enlace.
-      if (!contenido.includes('id="barra-app"') || !contenido.includes('data-ct="barra"') || !contenido.includes('data-ct="cabecera"')) sinBarra++;
+      if (!/class="tira tira-[a-e]"/.test(contenido) || !/data-ct="tira-[a-e]"/.test(contenido) || !contenido.includes('data-ct="cabecera"')) sinBarra++;
       for (const a of contenido.match(ANCLA) || []) {
         if (!a.includes('data-descarga')) anclaSuelta++;
       }
@@ -253,11 +271,15 @@ const escanear = (dir) => {
       // hay sin pagar un SDK.
       if (/<a\b[^>]*(apps\.apple\.com|play\.google\.com)[^>]*noreferrer/.test(contenido)) conNoreferrer++;
       if (!contenido.includes('cloudflareinsights.com/beacon.min.js')) sinMedicion++;
+      // Una sola variante de la tira en el HTML: con las cinco, cuatro iban
+      // ocultas y cada página repetía cinco veces la misma frase.
+      if ((contenido.match(/class="tira tira-[a-e]"/g) ?? []).length > 1) tiraRepetida++;
     }
   }
 };
 escanear(DIST);
 ok(restos === 0, `sin restos de plantilla en ${examinadas} HTML`);
+ok(tiraRepetida === 0, 'ninguna página lleva más de una variante de la tira');
 ok(sinDescarga === 0, `las ${examinadas} páginas llevan a las dos tiendas`);
 // La política de privacidad afirma que se mide; que sea verdad en todas.
 ok(sinMedicion === 0, `las ${examinadas} páginas miden visitas, como dice la política`);
@@ -265,7 +287,7 @@ ok(sinBanner === 0, `las ${examinadas} páginas llevan la barra nativa de la App
 ok(anclaSuelta === 0, 'ningún botón de descarga se quedó sin data-descarga');
 ok(conNoreferrer === 0, 'ningún enlace a las tiendas lleva noreferrer');
 ok(sinCampana === 0, 'ningún enlace a las tiendas va sin campaña');
-ok(sinBarra === 0, `las ${examinadas} páginas llevan la barra fija y el botón de cabecera con su campaña`);
+ok(sinBarra === 0, `las ${examinadas} páginas llevan la tira fija y el botón de cabecera con su campaña`);
 ok(bannerSinCampana === 0, 'la barra nativa de la App Store lleva la campaña web-banner');
 // La ficha lleva la llamada contextual con la pantalla del lector en su idioma.
 ok(manzanaEn.includes('data-ct="contextual"') && manzanaEn.includes('/app/lector-en.webp'), 'la ficha en inglés lleva la llamada al lector, con su captura');

@@ -95,6 +95,7 @@ export interface Strings {
   typicalServing: string;
   /** Compara la ración habitual con la segura. Admite {t}, {r} y {u}. */
   servingContext: string;
+  servingContextZero: string;
   fodmapPresent: string;
   fodmapTypes: Record<'fructans' | 'gos' | 'lactose' | 'fructose' | 'sorbitol' | 'mannitol', string>;
   noLimit: string;
@@ -106,6 +107,7 @@ export interface Strings {
   faqALow: string;
   faqAModerate: string;
   faqAHigh: string;
+  faqAHighZero: string;
   faqANoLimit: string;
   faqANotEstablished: string;
   foodMetaTitle: string;
@@ -273,6 +275,7 @@ export const STR: Record<Locale, Strings> = {
     safeServing: 'Ración segura',
     typicalServing: 'Ración habitual',
     servingContext: 'Una ración normal son {t} {u} y la segura {r} {u}: la diferencia es lo que decide si sienta bien.',
+    servingContextZero: 'Una ración normal son {t} {u}, y no hay ninguna cantidad establecida como segura.',
     fodmapPresent: 'FODMAPs en cantidad relevante',
     fodmapTypes: {
       fructans: 'Fructanos',
@@ -288,26 +291,28 @@ export const STR: Record<Locale, Strings> = {
     similarSub: 'Cumplen un papel parecido en el plato, con mejor tolerancia.',
     notice:
       'Información educativa, no consejo médico. Datos compilados de literatura científica pública y verificados alimento a alimento.',
-    foodFaqQ: '¿{name} es bajo en FODMAP?',
+    foodFaqQ: '{name}: ¿alimento bajo en FODMAP?',
     faqALow:
-      'Sí. En una ración de {r} {u}, {name} es bajo en FODMAP. Ten en cuenta que los FODMAPs se acumulan a lo largo del día: si lo combinas con otros alimentos que contengan el mismo FODMAP, la tolerancia puede cambiar.',
+      'Sí. {name}: nivel bajo en FODMAP en una ración de {r} {u}. Ten en cuenta que los FODMAP se acumulan a lo largo del día: junto a otros alimentos con el mismo FODMAP, la tolerancia puede cambiar.',
     faqAModerate:
-      'Con matices. {name} es moderado: su ración segura ({r} {u}) es más pequeña que la ración habitual. Ajusta la cantidad y no la superes.',
+      'Con matices. {name}: nivel moderado. La ración segura ({r} {u}) es más pequeña que la habitual: ajusta la cantidad y no la superes.',
     faqAHigh:
-      'En ración habitual, no: {name} es alto en FODMAP. La ración segura ({r} {u}) es mucho menor que una ración normal; si lo comes, ajusta la cantidad y observa tu tolerancia.',
+      'En ración habitual, no. {name}: nivel alto en FODMAP. La ración segura ({r} {u}) es mucho menor que una normal: ajusta la cantidad y observa tu tolerancia.',
+    faqAHighZero:
+      'No. {name}: nivel alto en FODMAP y sin una ración segura establecida. En la fase de eliminación de la dieta se evita.',
     faqANoLimit:
-      'Sí. {name} no tiene un límite práctico conocido: se considera bajo en FODMAP en cantidades normales de consumo.',
+      'Sí. {name}: sin límite práctico conocido; cuenta como alimento bajo en FODMAP en cantidades normales de consumo.',
     faqANotEstablished:
-      'No hay datos suficientes para fijar una ración segura de {name}. Trátalo con cautela y consulta la etiqueta del producto concreto.',
-    foodMetaTitle: '{name}: ¿es bajo en FODMAP? Ración segura y semáforo',
+      'No hay datos suficientes para fijar una ración segura de {name}. Ve con cautela y consulta la etiqueta del producto concreto.',
+    foodMetaTitle: '{name}: ¿alimento bajo en FODMAP? Ración segura y semáforo',
     foodMetaDescLow:
-      '{name} es bajo en FODMAP en una ración de {r} {u}. Descubre su ración segura, los FODMAPs que contiene y alternativas en Fodmind.',
+      '{name}: nivel bajo en FODMAP en una ración de {r} {u}. Ración segura, FODMAP que contiene y alternativas, en Fodmind.',
     foodMetaDescModerate:
-      '{name} es moderado en FODMAP: la ración segura es {r} {u}. Descubre cuánto puedes comer y sus alternativas en Fodmind.',
+      '{name}: nivel moderado en FODMAP, con una ración segura de {r} {u}. Cuánto se puede comer y alternativas, en Fodmind.',
     foodMetaDescHigh:
-      '{name} es alto en FODMAP en ración habitual. Descubre su ración segura, por qué lo es y con qué sustituirlo en Fodmind.',
+      '{name}: nivel alto en FODMAP en ración habitual. Ración segura, el porqué y con qué sustituir, en Fodmind.',
     foodMetaDescNull:
-      '{name} no tiene un límite práctico conocido: es bajo en FODMAP en cantidades normales. Ración, FODMAPs y alternativas en Fodmind.',
+      '{name}: sin límite práctico conocido, nivel bajo en FODMAP en cantidades normales. Ración, FODMAP y alternativas en Fodmind.',
     foodMetaDescNoEst:
       '{name}: ración baja no establecida. Clasificación FODMAP, FODMAPs presentes y alternativas en Fodmind.',
 
@@ -469,6 +474,7 @@ export const STR: Record<Locale, Strings> = {
     safeServing: 'Safe serving',
     typicalServing: 'Typical serving',
     servingContext: 'A normal serving is {t} {u} and the safe one {r} {u}: that gap is what decides whether it sits well.',
+    servingContextZero: 'A normal serving is {t} {u}, and no amount has been established as safe.',
     fodmapPresent: 'FODMAPs in relevant amounts',
     fodmapTypes: {
       fructans: 'Fructans',
@@ -484,26 +490,27 @@ export const STR: Record<Locale, Strings> = {
     similarSub: 'They play a similar role on the plate, with better tolerance.',
     notice:
       'Educational information, not medical advice. Data compiled from public scientific literature and verified food by food.',
-    foodFaqQ: 'Is {name} low in FODMAPs?',
+    foodFaqQ: '{name}: a low FODMAP food?',
     faqALow:
-      'Yes. In a {r} {u} serving, {name} is low in FODMAPs. Keep in mind that FODMAPs stack up over the day: if you combine it with other foods containing the same FODMAP, tolerance can change.',
+      'Yes. {name}: low in FODMAPs at a {r} {u} serving. Keep in mind that FODMAPs stack up over the day: alongside other foods containing the same FODMAP, tolerance can change.',
     faqAModerate:
-      'With nuances. {name} is moderate: its safe serving ({r} {u}) is smaller than a regular serving. Adjust the amount and do not exceed it.',
+      'With nuances. {name}: moderate. The safe serving ({r} {u}) is smaller than a regular serving: adjust the amount and do not exceed it.',
     faqAHigh:
-      'In a regular serving, no: {name} is high in FODMAPs. The safe serving ({r} {u}) is far smaller than a normal serving; if you eat it, adjust the amount and watch your tolerance.',
-    faqANoLimit:
-      'Yes. {name} has no known practical limit: it is considered low in FODMAPs in normal amounts.',
+      'In a regular serving, no. {name}: high in FODMAPs. The safe serving ({r} {u}) is far smaller than a normal one: adjust the amount and watch your tolerance.',
+    faqAHighZero:
+      'No. {name}: high in FODMAPs, with no safe serving established. It is one to avoid during the elimination phase of the diet.',
+    faqANoLimit: 'Yes. {name}: no known practical limit; it counts as a low FODMAP food in normal amounts.',
     faqANotEstablished:
-      'There is not enough data to establish a safe serving for {name}. Treat it with caution and check the label of the specific product.',
-    foodMetaTitle: '{name}: is it low FODMAP? Safe serving and traffic light',
+      'There is not enough data to establish a safe serving for {name}. Be cautious and check the label of the specific product.',
+    foodMetaTitle: '{name}: low FODMAP or not? Safe serving and traffic light',
     foodMetaDescLow:
-      '{name} is low in FODMAPs in a {r} {u} serving. See its safe serving, the FODMAPs it contains and alternatives on Fodmind.',
+      '{name}: low in FODMAPs at a {r} {u} serving. Safe serving, the FODMAPs involved and alternatives, on Fodmind.',
     foodMetaDescModerate:
-      '{name} is moderate in FODMAPs: the safe serving is {r} {u}. See how much you can eat and its alternatives on Fodmind.',
+      '{name}: moderate in FODMAPs, with a safe serving of {r} {u}. How much fits and the alternatives, on Fodmind.',
     foodMetaDescHigh:
-      '{name} is high in FODMAPs in a regular serving. See its safe serving, why, and what to swap it for on Fodmind.',
+      '{name}: high in FODMAPs at a regular serving. Safe serving, the reason why and what to swap in, on Fodmind.',
     foodMetaDescNull:
-      '{name} has no known practical limit: it is low in FODMAPs in normal amounts. Serving, FODMAPs and alternatives on Fodmind.',
+      '{name}: no known practical limit, low in FODMAPs in normal amounts. Serving, FODMAPs and alternatives on Fodmind.',
     foodMetaDescNoEst:
       '{name}: low serving not established. FODMAP rating, FODMAPs present and alternatives on Fodmind.',
 
@@ -665,6 +672,7 @@ export const STR: Record<Locale, Strings> = {
     safeServing: 'Portion sûre',
     typicalServing: 'Portion habituelle',
     servingContext: 'Une portion normale, c’est {t} {u}, et la portion sûre {r} {u} : c’est cet écart qui décide de la tolérance.',
+    servingContextZero: 'Une portion normale, c’est {t} {u}, et aucune quantité n’est établie comme sûre.',
     fodmapPresent: 'FODMAP en quantité significative',
     fodmapTypes: {
       fructans: 'Fructanes',
@@ -680,26 +688,28 @@ export const STR: Record<Locale, Strings> = {
     similarSub: 'Ils jouent un rôle similaire dans l’assiette, avec une meilleure tolérance.',
     notice:
       'Information éducative, pas un avis médical. Données compilées à partir de la littérature scientifique publique et vérifiées aliment par aliment.',
-    foodFaqQ: 'Est-ce que {name} est pauvre en FODMAP ?',
+    foodFaqQ: '{name} : un aliment pauvre en FODMAP ?',
     faqALow:
-      'Oui. En une portion de {r} {u}, {name} est pauvre en FODMAP. Attention, les FODMAP s’accumulent au fil de la journée : si vous le combinez avec d’autres aliments contenant le même FODMAP, la tolérance peut changer.',
+      'Oui. {name} : aliment pauvre en FODMAP pour une portion de {r} {u}. Attention, les FODMAP s’accumulent au fil de la journée : avec d’autres aliments contenant le même FODMAP, la tolérance peut changer.',
     faqAModerate:
-      'Avec des nuances. {name} est modéré : sa portion sûre ({r} {u}) est plus petite que la portion habituelle. Ajustez la quantité sans la dépasser.',
+      'Avec des nuances. {name} : niveau modéré. La portion sûre ({r} {u}) est plus petite que la portion habituelle : ajustez la quantité sans la dépasser.',
     faqAHigh:
-      'En portion habituelle, non : {name} est riche en FODMAP. La portion sûre ({r} {u}) est bien plus petite qu’une portion normale ; si vous en mangez, ajustez la quantité et observez votre tolérance.',
+      'En portion habituelle, non. {name} : aliment riche en FODMAP. La portion sûre ({r} {u}) est bien plus petite qu’une portion normale : ajustez la quantité et observez votre tolérance.',
+    faqAHighZero:
+      'Non. {name} : aliment riche en FODMAP, sans portion sûre établie. À éviter pendant la phase d’élimination du régime.',
     faqANoLimit:
-      'Oui. {name} n’a pas de limite pratique connue : il est considéré comme pauvre en FODMAP aux quantités normalement consommées.',
+      'Oui. {name} : pas de limite pratique connue ; un aliment considéré comme pauvre en FODMAP aux quantités normalement consommées.',
     faqANotEstablished:
       'Il n’y a pas assez de données pour établir une portion sûre pour {name}. Prudence, et vérifiez l’étiquette du produit concerné.',
     foodMetaTitle: '{name} : est-ce pauvre en FODMAP ? Portion sûre et feu tricolore',
     foodMetaDescLow:
-      '{name} est pauvre en FODMAP en une portion de {r} {u}. Découvrez sa portion sûre, les FODMAP qu’il contient et ses alternatives sur Fodmind.',
+      '{name} : aliment pauvre en FODMAP pour une portion de {r} {u}. Portion sûre, FODMAP présents et alternatives, sur Fodmind.',
     foodMetaDescModerate:
-      '{name} est modéré en FODMAP : la portion sûre est de {r} {u}. Découvrez combien vous pouvez en manger et ses alternatives sur Fodmind.',
+      '{name} : niveau modéré en FODMAP, avec une portion sûre de {r} {u}. Quelle quantité manger et quelles alternatives, sur Fodmind.',
     foodMetaDescHigh:
-      '{name} est riche en FODMAP en portion habituelle. Découvrez sa portion sûre, pourquoi, et par quoi le remplacer sur Fodmind.',
+      '{name} : aliment riche en FODMAP en portion habituelle. Portion sûre, explication et aliments de remplacement, sur Fodmind.',
     foodMetaDescNull:
-      '{name} n’a pas de limite pratique connue : il est pauvre en FODMAP aux quantités normales. Portion, FODMAP et alternatives sur Fodmind.',
+      '{name} : pas de limite pratique connue, aliment pauvre en FODMAP aux quantités normales. Portion, FODMAP et alternatives sur Fodmind.',
     foodMetaDescNoEst:
       '{name} : portion sûre non établie. Classification FODMAP, FODMAP présents et alternatives sur Fodmind.',
 
@@ -861,6 +871,7 @@ export const STR: Record<Locale, Strings> = {
     safeServing: 'Sichere Portion',
     typicalServing: 'Übliche Portion',
     servingContext: 'Eine normale Portion sind {t} {u}, die sichere {r} {u}: dieser Abstand entscheidet, ob es bekommt.',
+    servingContextZero: 'Eine normale Portion sind {t} {u}; eine sichere Menge ist nicht ermittelt.',
     fodmapPresent: 'FODMAPs in relevanter Menge',
     fodmapTypes: {
       fructans: 'Fructane',
@@ -876,26 +887,27 @@ export const STR: Record<Locale, Strings> = {
     similarSub: 'Sie erfüllen auf dem Teller eine ähnliche Aufgabe und werden besser vertragen.',
     notice:
       'Bildungsinformation, kein medizinischer Rat. Daten aus öffentlicher wissenschaftlicher Literatur, Lebensmittel für Lebensmittel geprüft.',
-    foodFaqQ: 'Ist {name} FODMAP-arm?',
+    foodFaqQ: '{name}: FODMAP-arm oder nicht?',
     faqALow:
-      'Ja. In einer Portion von {r} {u} ist {name} FODMAP-arm. Beachte: FODMAPs summieren sich über den Tag. Kombinierst du es mit anderen Lebensmitteln mit demselben FODMAP, kann sich die Toleranz ändern.',
+      'Ja. {name}: FODMAP-arm bei einer Portion von {r} {u}. Beachte: FODMAPs summieren sich über den Tag. Zusammen mit anderen Lebensmitteln mit demselben FODMAP kann sich die Toleranz ändern.',
     faqAModerate:
-      'Mit Einschränkung. {name} ist moderat: Die sichere Portion ({r} {u}) ist kleiner als die übliche. Passe die Menge an und überschreite sie nicht.',
+      'Mit Einschränkung. {name}: moderat. Die sichere Portion ({r} {u}) ist kleiner als die übliche. Passe die Menge an und überschreite sie nicht.',
     faqAHigh:
-      'In üblicher Portionsgröße, nein: {name} ist FODMAP-reich. Die sichere Portion ({r} {u}) ist viel kleiner als eine normale; wenn du es isst, passe die Menge an und beobachte deine Toleranz.',
-    faqANoLimit:
-      'Ja. Für {name} ist keine praktische Grenze bekannt: In normalen Mengen gilt es als FODMAP-arm.',
+      'In üblicher Portionsgröße, nein. {name}: FODMAP-reich. Die sichere Portion ({r} {u}) ist viel kleiner als eine normale. Passe die Menge an und beobachte deine Toleranz.',
+    faqAHighZero:
+      'Nein. {name}: FODMAP-reich, ohne ermittelte sichere Portion. In der Eliminationsphase der Diät wird darauf verzichtet.',
+    faqANoLimit: 'Ja. {name}: keine praktische Grenze bekannt; gilt in normalen Mengen als FODMAP-arm.',
     faqANotEstablished:
       'Es gibt nicht genug Daten, um eine sichere Portion für {name} festzulegen. Sei vorsichtig und prüfe das Etikett des konkreten Produkts.',
     foodMetaTitle: '{name}: FODMAP-arm oder nicht? Sichere Portion und Ampel',
     foodMetaDescLow:
-      '{name} ist in einer Portion von {r} {u} FODMAP-arm. Sicherer Portion, enthaltene FODMAPs und Alternativen – auf Fodmind.',
+      '{name}: FODMAP-arm bei einer Portion von {r} {u}. Sichere Portion, enthaltene FODMAPs und Alternativen – auf Fodmind.',
     foodMetaDescModerate:
-      '{name} ist moderat: Die sichere Portion beträgt {r} {u}. Wie viel du essen kannst und welche Alternativen es gibt – auf Fodmind.',
+      '{name}: moderat, mit einer sicheren Portion von {r} {u}. Wie viel möglich ist und welche Alternativen es gibt – auf Fodmind.',
     foodMetaDescHigh:
-      '{name} ist in üblicher Portion FODMAP-reich. Sicherer Portion, warum, und womit du es ersetzt – auf Fodmind.',
+      '{name}: FODMAP-reich in üblicher Portion. Sichere Portion, der Grund und der passende Ersatz – auf Fodmind.',
     foodMetaDescNull:
-      'Für {name} ist keine praktische Grenze bekannt: In normalen Mengen ist es FODMAP-arm. Portion, FODMAPs und Alternativen auf Fodmind.',
+      '{name}: keine praktische Grenze bekannt, in normalen Mengen FODMAP-arm. Portion, FODMAPs und Alternativen auf Fodmind.',
     foodMetaDescNoEst:
       '{name}: sichere Portion nicht ermittelt. FODMAP-Einstufung, enthaltene FODMAPs und Alternativen auf Fodmind.',
 
@@ -1057,6 +1069,7 @@ export const STR: Record<Locale, Strings> = {
     safeServing: 'Porzione sicura',
     typicalServing: 'Porzione abituale',
     servingContext: 'Una porzione normale è {t} {u} e quella sicura {r} {u}: è questa differenza che decide se ti va giù bene.',
+    servingContextZero: 'Una porzione normale è {t} {u}, e nessuna quantità è stabilita come sicura.',
     fodmapPresent: 'FODMAP in quantità rilevanti',
     fodmapTypes: {
       fructans: 'Fruttani',
@@ -1072,26 +1085,28 @@ export const STR: Record<Locale, Strings> = {
     similarSub: 'Svolgono un ruolo simile nel piatto, con una tolleranza migliore.',
     notice:
       'Informazione educativa, non un consiglio medico. Dati compilati dalla letteratura scientifica pubblica e verificati alimento per alimento.',
-    foodFaqQ: '{name} è povero di FODMAP?',
+    foodFaqQ: '{name}: un alimento povero di FODMAP?',
     faqALow:
-      'Sì. In una porzione di {r} {u}, {name} è povero di FODMAP. Ricorda che i FODMAP si accumulano durante la giornata: se lo abbinhi ad altri alimenti con lo stesso FODMAP, la tolleranza può cambiare.',
+      'Sì. {name}: alimento povero di FODMAP in una porzione di {r} {u}. Ricorda che i FODMAP si accumulano durante la giornata: insieme ad altri alimenti con lo stesso FODMAP, la tolleranza può cambiare.',
     faqAModerate:
-      'Con riserve. {name} è moderato: la sua porzione sicura ({r} {u}) è più piccola di quella abituale. Regola la quantità e non superarla.',
+      'Con riserve. {name}: livello moderato. La porzione sicura ({r} {u}) è più piccola di quella abituale: regola la quantità e non superarla.',
     faqAHigh:
-      'Nella porzione abituale, no: {name} è ricco di FODMAP. La porzione sicura ({r} {u}) è molto più piccola di una normale; se lo mangi, regola la quantità e osserva la tua tolleranza.',
+      'Nella porzione abituale, no. {name}: alimento ricco di FODMAP. La porzione sicura ({r} {u}) è molto più piccola di una normale: regola la quantità e osserva la tua tolleranza.',
+    faqAHighZero:
+      'No. {name}: alimento ricco di FODMAP, senza una porzione sicura stabilita. Nella fase di eliminazione della dieta si evita.',
     faqANoLimit:
-      'Sì. {name} non ha un limite pratico noto: è considerato povero di FODMAP nelle quantità normalmente consumate.',
+      'Sì. {name}: nessun limite pratico noto; un alimento considerato povero di FODMAP nelle quantità normalmente consumate.',
     faqANotEstablished:
       'Non ci sono dati sufficienti per stabilire una porzione sicura per {name}. Prudenza, e controlla l’etichetta del prodotto specifico.',
-    foodMetaTitle: '{name}: è povero di FODMAP? Porzione sicura e semaforo',
+    foodMetaTitle: '{name}: alimento povero di FODMAP? Porzione sicura e semaforo',
     foodMetaDescLow:
-      '{name} è povero di FODMAP in una porzione di {r} {u}. Scopri la porzione sicura, i FODMAP che contiene e le alternative su Fodmind.',
+      '{name}: alimento povero di FODMAP in una porzione di {r} {u}. Porzione sicura, FODMAP presenti e alternative, su Fodmind.',
     foodMetaDescModerate:
-      '{name} è moderato: la porzione sicura è {r} {u}. Quanto puoi mangiarne e quali alternative ci sono, su Fodmind.',
+      '{name}: livello moderato, con una porzione sicura di {r} {u}. Quanto se ne può mangiare e quali alternative ci sono, su Fodmind.',
     foodMetaDescHigh:
-      '{name} è ricco di FODMAP nella porzione abituale. Scopri la porzione sicura, perché, e con cosa sostituirlo su Fodmind.',
+      '{name}: alimento ricco di FODMAP nella porzione abituale. Porzione sicura, il perché e con cosa sostituire, su Fodmind.',
     foodMetaDescNull:
-      '{name} non ha un limite pratico noto: è povero di FODMAP nelle quantità normali. Porzione, FODMAP e alternative su Fodmind.',
+      '{name}: nessun limite pratico noto, alimento povero di FODMAP nelle quantità normali. Porzione, FODMAP e alternative su Fodmind.',
     foodMetaDescNoEst:
       '{name}: porzione sicura non stabilita. Classificazione FODMAP, FODMAP presenti e alternative su Fodmind.',
 
@@ -1253,6 +1268,7 @@ export const STR: Record<Locale, Strings> = {
     safeServing: 'Dose segura',
     typicalServing: 'Dose habitual',
     servingContext: 'Uma porção normal são {t} {u} e a segura {r} {u}: é essa diferença que decide se cai bem.',
+    servingContextZero: 'Uma porção normal são {t} {u}, e nenhuma quantidade está estabelecida como segura.',
     fodmapPresent: 'FODMAP em quantidade relevante',
     fodmapTypes: {
       fructans: 'Frutanos',
@@ -1268,26 +1284,28 @@ export const STR: Record<Locale, Strings> = {
     similarSub: 'Desempenham um papel parecido no prato, com melhor tolerância.',
     notice:
       'Informação educativa, não conselho médico. Dados compilados de literatura científica pública e verificados alimento a alimento.',
-    foodFaqQ: '{name} é pobre em FODMAP?',
+    foodFaqQ: '{name}: um alimento pobre em FODMAP?',
     faqALow:
-      'Sim. Numa dose de {r} {u}, {name} é pobre em FODMAP. Tem em conta que os FODMAP acumulam-se ao longo do dia: se o combinares com outros alimentos com o mesmo FODMAP, a tolerância pode mudar.',
+      'Sim. {name}: alimento pobre em FODMAP numa dose de {r} {u}. Tem em conta que os FODMAP acumulam-se ao longo do dia: com outros alimentos com o mesmo FODMAP, a tolerância pode mudar.',
     faqAModerate:
-      'Com nuances. {name} é moderado: a dose segura ({r} {u}) é menor do que a habitual. Ajusta a quantidade e não a ultrapasses.',
+      'Com nuances. {name}: nível moderado. A dose segura ({r} {u}) é menor do que a habitual: ajusta a quantidade e não a ultrapasses.',
     faqAHigh:
-      'Na dose habitual, não: {name} é rico em FODMAP. A dose segura ({r} {u}) é muito menor do que uma dose normal; se o comeres, ajusta a quantidade e observa a tua tolerância.',
+      'Na dose habitual, não. {name}: alimento rico em FODMAP. A dose segura ({r} {u}) é muito menor do que uma dose normal: ajusta a quantidade e observa a tua tolerância.',
+    faqAHighZero:
+      'Não. {name}: alimento rico em FODMAP, sem dose segura estabelecida. Na fase de eliminação da dieta, evita-se.',
     faqANoLimit:
-      'Sim. {name} não tem um limite prático conhecido: é considerado pobre em FODMAP nas quantidades habitualmente consumidas.',
+      'Sim. {name}: sem limite prático conhecido; um alimento considerado pobre em FODMAP nas quantidades habitualmente consumidas.',
     faqANotEstablished:
       'Não há dados suficientes para fixar uma dose segura para {name}. Vai com cautela e consulta a etiqueta do produto concreto.',
-    foodMetaTitle: '{name}: é pobre em FODMAP? Dose segura e semáforo',
+    foodMetaTitle: '{name}: alimento pobre em FODMAP? Dose segura e semáforo',
     foodMetaDescLow:
-      '{name} é pobre em FODMAP numa dose de {r} {u}. Descobre a dose segura, os FODMAP que contém e alternativas na Fodmind.',
+      '{name}: alimento pobre em FODMAP numa dose de {r} {u}. Dose segura, FODMAP presentes e alternativas, na Fodmind.',
     foodMetaDescModerate:
-      '{name} é moderado: a dose segura é {r} {u}. Quanto podes comer e que alternativas existem, na Fodmind.',
+      '{name}: nível moderado, com uma dose segura de {r} {u}. Quanto se pode comer e que alternativas existem, na Fodmind.',
     foodMetaDescHigh:
-      '{name} é rico em FODMAP na dose habitual. Descobre a dose segura, porquê, e com que o substituir na Fodmind.',
+      '{name}: alimento rico em FODMAP na dose habitual. Dose segura, o porquê e com que substituir, na Fodmind.',
     foodMetaDescNull:
-      '{name} não tem um limite prático conhecido: é pobre em FODMAP nas quantidades normais. Dose, FODMAP e alternativas na Fodmind.',
+      '{name}: sem limite prático conhecido, alimento pobre em FODMAP nas quantidades normais. Dose, FODMAP e alternativas na Fodmind.',
     foodMetaDescNoEst:
       '{name}: dose segura não estabelecida. Classificação FODMAP, FODMAP presentes e alternativas na Fodmind.',
 

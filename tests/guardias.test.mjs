@@ -321,3 +321,49 @@ test('strings.ts: cada clave de la interfaz está en los seis idiomas', () => {
     else assert.equal(veces, LANGS.length, `«${clave}» está en ${veces} idiomas, no en ${LANGS.length}`);
   }
 });
+
+test('al buscador solo se le ofrecen las fichas con fuente: sitemap y noindex preguntan lo mismo', () => {
+  // El 4-oct-2026 Google dejó de servir el sitio dentro de su actualización de
+  // spam: 9.660 de las 11.058 fichas eran de alimentos sin ninguna fuente. Si
+  // el sitemap y el noindex dejan de salir de la misma función, una ficha
+  // puede quedar pedida y vetada a la vez.
+  const datos = readFileSync(join(RAIZ, 'src', 'lib', 'datos.ts'), 'utf8');
+  const sitemap = readFileSync(join(RAIZ, 'src', 'lib', 'sitemap.ts'), 'utf8');
+  const ficha = readFileSync(join(RAIZ, 'src', 'components', 'paginas', 'Alimento.astro'), 'utf8');
+  assert.ok(datos.includes('export function conFuente('), 'falta conFuente en datos.ts');
+  assert.ok(sitemap.includes('foods.filter(conFuente)'), 'el sitemap ya no filtra por conFuente');
+  assert.ok(ficha.includes('noindex={!conFuente(food)}'), 'la ficha ya no pone noindex según conFuente');
+  const citados = foods.filter((f) => f.procedencia.racion.fuentes.length + f.procedencia.lista.fuentes.length > 0);
+  // Ni vacío (un cambio de forma en el export dejaría el sitio sin fichas
+  // indexables sin un solo aviso) ni todo (la regla habría dejado de cortar).
+  assert.ok(citados.length >= 200 && citados.length < foods.length / 2, `${citados.length} alimentos con fuente`);
+});
+
+test('las frases de la ficha no hacen del nombre un sujeto: no hay género ni número que concordar', () => {
+  // «Uva è povero di FODMAP», «Uvas es bajo en FODMAP», «die sichere 0 g»: el
+  // nombre entra en la frase tal cual y la plantilla no sabe si es femenino o
+  // plural. El nombre va seguido de dos puntos y el predicado habla del nivel
+  // o de la ración.
+  const src = readFileSync(join(RAIZ, 'src', 'i18n', 'strings.ts'), 'utf8');
+  const CLAVES = ['foodFaqQ', 'faqALow', 'faqAModerate', 'faqAHigh', 'faqAHighZero', 'faqANoLimit', 'foodMetaTitle', 'foodMetaDescLow', 'foodMetaDescModerate', 'foodMetaDescHigh', 'foodMetaDescNull'];
+  for (const clave of CLAVES) {
+    const valores = [...src.matchAll(new RegExp(`^    ${clave}:\\s*'([^']*)',`, 'gm'))].map((m) => m[1]);
+    assert.equal(valores.length, LANGS.length, `«${clave}» está en ${valores.length} idiomas`);
+    for (const v of valores) {
+      assert.match(v, /\{name\}\s?:/, `«${clave}»: el nombre no va seguido de dos puntos en «${v.slice(0, 50)}»`);
+    }
+  }
+  const ficha = readFileSync(join(RAIZ, 'src', 'components', 'paginas', 'Alimento.astro'), 'utf8');
+  assert.ok(ficha.includes('s.faqAHighZero') && ficha.includes('s.servingContextZero'), 'la ración cero vuelve a pasar por las frases con cifra');
+});
+
+test('tira: ninguna variante se rinde sin estar entre las activas', () => {
+  const src = readFileSync(join(RAIZ, 'src', 'components', 'TiraEscaner.astro'), 'utf8');
+  const variantes = [...src.matchAll(/^<div class="tira tira-([a-e])"/gm)].map((m) => m[1]);
+  assert.deepEqual(variantes, ['a', 'b', 'c', 'd', 'e']);
+  for (const l of variantes) {
+    assert.ok(src.includes(`{activa('${l}') && (\n<div class="tira tira-${l}"`) || src.includes(`{activa('${l}') && (\r\n<div class="tira tira-${l}"`), `la variante ${l} se rinde siempre`);
+  }
+  const activas = src.match(/const ACTIVAS = \[([^\]]*)\]/)?.[1].match(/[a-e]/g) ?? [];
+  assert.ok(activas.length >= 1, 'no hay ninguna variante activa: la tira no saldría');
+});

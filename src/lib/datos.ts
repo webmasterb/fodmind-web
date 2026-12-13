@@ -21,6 +21,21 @@ export function citasDeNota(ids: string[] | undefined) {
     .filter((f): f is Fuentes['notaCitas'][number] => Boolean(f));
 }
 
+/**
+ * QUÉ FICHAS SE LE OFRECEN AL BUSCADOR: las del alimento que cita al menos una
+ * fuente en alguno de sus dos datos (233 de los 1.843). El 4-oct-2026 Google
+ * dejó de servir el sitio entero dentro de su actualización de spam de
+ * septiembre: 1.610 alimentos por seis idiomas eran 9.660 páginas de plantilla
+ * que decían de sí mismas que nadie había medido el alimento. Esas fichas
+ * siguen existiendo y enlazadas —quien llega desde la app, una lista o el
+ * buscador interno las ve igual—, pero llevan noindex y no van al sitemap.
+ * Las dos cosas preguntan aquí, para que no puedan decir cosas distintas.
+ */
+export function conFuente(food: Alimento): boolean {
+  const { racion, lista } = food.procedencia;
+  return racion.fuentes.length + lista.fuentes.length > 0;
+}
+
 export const foodById = new Map(foods.map((f) => [f.id, f]));
 
 /** Ruta relativa al prefijo del idioma (sin locale base). */

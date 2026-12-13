@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import { LOCALES, CAT_SLUG, SEG, base, type Locale } from './rutas';
-import { foods, guia, CATEGORIAS } from './datos';
+import { foods, guia, CATEGORIAS, conFuente } from './datos';
 import { NIVELES, NIVEL_SLUG } from '../i18n/niveles';
 import { guiaSlug } from '../i18n/guia-slugs';
 
@@ -35,7 +35,8 @@ export async function gruposDeUrls(): Promise<Record<string, string>[]> {
     grupos.push(porIdioma((l) => `${base(l)}/${SEG.alimentos[l]}/${CAT_SLUG[cat.id][l]}/`));
   }
 
-  for (const food of foods) {
+  // Solo las fichas con fuente: las demás llevan noindex (ver conFuente).
+  for (const food of foods.filter(conFuente)) {
     grupos.push(porIdioma((l) => `${base(l)}/${SEG.alimentos[l]}/${food.slug[l]}/`));
   }
 

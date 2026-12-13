@@ -9,7 +9,7 @@ import Escalera from '../../components/Escalera.astro';
 import { CAT_SLUG, urlLanding, urlAlimentos, urlCategoria, urlFuentes, urlNivelCat, urlArticulo, alternatesAlimento, type Locale } from '../../lib/rutas';
 import { catName } from '../../i18n/categorias';
 import { t } from '../../i18n/strings';
-import { resolverSustitutos, citasDeNota, texto, foods, guia } from '../../lib/datos';
+import { resolverSustitutos, citasDeNota, texto, foods, guia, conFuente } from '../../lib/datos';
 import { NIVEL_TEXTOS } from '../../i18n/niveles';
 import { guiaSlug } from '../../i18n/guia-slugs';
 import { fmt, fmtPorcion, rellenar } from '../../lib/formatos';
@@ -52,6 +52,10 @@ const respuesta =
     ? food.racionGradoC
       ? rellenar(s.faqANotEstablished, { name: nombre })
       : rellenar(s.faqANoLimit, { name: nombre })
+    : food.safeServingG === 0
+      ? // Ración segura cero: «la ración segura (0 g) es mucho menor que una
+        // normal» no es una frase, es la plantilla enseñando el hueco.
+        rellenar(s.faqAHighZero, { name: nombre })
     : food.level === 'low'
       ? rellenar(s.faqALow, { name: nombre, r: fmtPorcion(food.safeServingG, locale), u: unidad })
       : food.level === 'moderate'
@@ -80,7 +84,7 @@ const queSonLosFodmap = guia.find((a) => a.id === 'what-are-fodmaps');
 // de esto se comen 150 g de una sentada.
 const contextoRacion =
   food.safeServingG !== null && food.typicalServingG !== undefined && food.typicalServingG !== food.safeServingG
-    ? rellenar(s.servingContext, {
+    ? rellenar(food.safeServingG === 0 ? s.servingContextZero : s.servingContext, {
         t: fmtPorcion(food.typicalServingG, locale),
         r: fmtPorcion(food.safeServingG, locale),
         u: unidad,
@@ -147,6 +151,7 @@ const jsonld = [
   jsonld={jsonld}
   pagina="ficha"
   tira={focoFicha(food)}
+  noindex={!conFuente(food)}
 >
   <nav class="migas">
     <a href={urlLanding(locale)}>Fodmind</a> ›
