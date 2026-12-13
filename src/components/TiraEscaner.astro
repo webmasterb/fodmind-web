@@ -12,8 +12,9 @@
  * sustitutos; en una categoría, de un alimento suyo; sin alimentos (portada,
  * índices) dice lo general. Aquí solo se pinta.
  *
- * ES UNA PRUEBA: cada visitante recibe una letra al azar, la guarda en
- * localStorage y la ve igual en todas las páginas. Los contadores de
+ * FUE UNA PRUEBA y puede volver a serlo: el visitante recibe una letra al azar
+ * de entre las ACTIVAS (hoy solo la c), la guarda en localStorage y la ve
+ * igual en todas las páginas. Los contadores de
  * Base.astro la cuentan por su `data-ct` («web-tira-a»…«web-tira-e») y
  * `node scripts/eventos.mjs` saca los clics por cada cien vistos de cada
  * letra. La X la cierra para el resto de la sesión.
@@ -63,25 +64,37 @@ const cinta = [
   { forma: 'fruta', nivel: 'bajo' },
 ] as const;
 const cintaDoble = [...cinta, ...cinta];
+// LAS VARIANTES QUE SE RINDEN. Hasta el 13-dic-2026 iban las cinco en el HTML
+// de las 11.000 páginas, cuatro con display:none: la misma frase cinco veces
+// y texto oculto en cada ficha, justo cuando Google degradó el sitio por
+// contenido de plantilla. La prueba no dio ganadora con la regla pedida, y
+// sin tráfico orgánico desde el 4-oct no la iba a dar: se queda la C, la que
+// más clics por visto sacó (5 en 967; B 3 en 933, D 5 en 2.176, E 2 en 855,
+// A 1 en 954, del 26-sep al 12-dic). Para reabrir la prueba basta añadir
+// letras aquí: el reparto, el CSS y los contadores siguen siendo por letra.
+const ACTIVAS = ['c'];
+const activa = (letra: string) => ACTIVAS.includes(letra);
 ---
 
-<script is:inline>
+<script is:inline define:vars={{ letras: ACTIVAS.join('') }}>
   (function () {
     var v = null;
     try {
       if (sessionStorage.getItem('tira') === 'no') return;
       v = localStorage.getItem('tira-v');
-      if (!/^[a-e]$/.test(v || '')) {
-        v = 'abcde'.charAt(Math.floor(Math.random() * 5));
+      // Quien traía guardada una letra que ya no se rinde recibe una de las activas.
+      if (!v || v.length !== 1 || letras.indexOf(v) < 0) {
+        v = letras.charAt(Math.floor(Math.random() * letras.length));
         localStorage.setItem('tira-v', v);
       }
     } catch (e) {
-      if (!v) v = 'abcde'.charAt(Math.floor(Math.random() * 5));
+      if (!v || letras.indexOf(v) < 0) v = letras.charAt(Math.floor(Math.random() * letras.length));
     }
     document.documentElement.setAttribute('data-tira', v);
   })();
 </script>
 
+{activa('a') && (
 <div class="tira tira-a" data-v="a">
   <div class="tira-cuerpo">
     <div class="tira-anim">
@@ -100,7 +113,9 @@ const cintaDoble = [...cinta, ...cinta];
     <button type="button" class="tira-x" aria-label={s.cerrar}>×</button>
   </div>
 </div>
+)}
 
+{activa('b') && (
 <div class="tira tira-b" data-v="b">
   <div class="tira-cuerpo">
     <div class="tira-anim">
@@ -127,7 +142,9 @@ const cintaDoble = [...cinta, ...cinta];
     <button type="button" class="tira-x" aria-label={s.cerrar}>×</button>
   </div>
 </div>
+)}
 
+{activa('c') && (
 <div class="tira tira-c" data-v="c">
   <div class="tira-cuerpo">
     <div class="tira-anim">
@@ -157,7 +174,9 @@ const cintaDoble = [...cinta, ...cinta];
     <button type="button" class="tira-x" aria-label={s.cerrar}>×</button>
   </div>
 </div>
+)}
 
+{activa('d') && (
 <div class="tira tira-d" data-v="d">
   <div class="tira-cuerpo">
     <div class="tira-anim">
@@ -179,7 +198,9 @@ const cintaDoble = [...cinta, ...cinta];
     <button type="button" class="tira-x" aria-label={s.cerrar}>×</button>
   </div>
 </div>
+)}
 
+{activa('e') && (
 <div class="tira tira-e" data-v="e">
   <div class="tira-cuerpo">
     <div class="tira-anim">
@@ -198,6 +219,7 @@ const cintaDoble = [...cinta, ...cinta];
     <button type="button" class="tira-x" aria-label={s.cerrar}>×</button>
   </div>
 </div>
+)}
 
 <script is:inline>
   (function () {

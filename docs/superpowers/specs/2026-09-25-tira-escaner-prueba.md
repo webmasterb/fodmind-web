@@ -150,3 +150,27 @@ incompleto) de los siete previstos. `node scripts/eventos.mjs 2026-09-26 2026-09
   volver a pedir una letra con al menos 5 clics y el doble que la siguiente. Si para
   entonces la tira sigue por debajo de 2 clics por cien vistos, la pregunta deja de ser qué
   animación y pasa a ser si la tira merece seguir.
+
+## Cierre del 13-dic-2026
+
+`node scripts/eventos.mjs 2026-09-26 2026-12-12`:
+
+| Tira | Vistos | Clics | Clics por 100 vistos |
+| --- | --- | --- | --- |
+| a | 954 | 1 | 0,10 |
+| b | 933 | 3 | 0,32 |
+| c | 967 | 5 | 0,52 |
+| d | 2.176 | 5 | 0,23 |
+| e | 855 | 2 | 0,23 |
+
+- Ninguna cumple la regla (5 clics y el doble que la siguiente): la C llega a 5 clics pero
+  la B queda a menos del doble. Y no la va a cumplir: el tráfico orgánico se fue el 4-oct
+  con la actualización de spam de Google y desde entonces casi todo lo «visto» no son
+  personas.
+- Se queda la C y las otras cuatro dejan de rendirse. No es por la prueba: con las cinco en
+  el HTML, cada una de las 11.000 páginas llevaba cuatro tiras ocultas y la misma frase
+  cinco veces, que es justo lo que no conviene enseñarle a Google ahora. Para reabrirla,
+  `ACTIVAS` en `TiraEscaner.astro`.
+- Toda la tira: 16 clics en 5.885 vistos (0,27 por cien), muy por debajo de los 2 que se
+  pedían para que mereciera seguir. Esa pregunta queda abierta para cuando vuelva a haber
+  visitas que medir.
